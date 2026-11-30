@@ -3,14 +3,15 @@ import type { ImageAsset, WeddingConfig } from "@/engine/types";
 /*
  * Design 1 sample: a North Indian Hindu wedding in Udaipur.
  * Fictional couple and families; photographs from Unsplash (see CREDITS.md).
+ * The photos show places and ritual objects only: no posed couple shots on a sample.
  * Hindi text needs a native-speaker proofread before this layout is sold to a client.
  */
 
-const P = (src: string, en: string, hi: string, focus = "50% 30%", landscape = false): ImageAsset => ({
+const P = (src: string, en: string, hi: string, focus = "50% 50%", height = 1067): ImageAsset => ({
   src: `/photos/${src}`,
   alt: { en, hi },
   width: 1600,
-  height: landscape ? 1067 : 2399,
+  height,
   focus,
 });
 
@@ -78,20 +79,7 @@ export const wedding: WeddingConfig = {
     hi: "बाल मनुहार: “मेरे चाचा की शादी में ज़रूर आना!” आरव एवं पीहू",
   },
 
-  portraits: [
-    {
-      role: { en: "The bride", hi: "वधू" },
-      name: { en: "Ishita", hi: "इशिता" },
-      line: { en: "Architect in Bengaluru, born and raised in Jaipur.", hi: "बेंगलुरु में आर्किटेक्ट, जयपुर में जन्मी और पली-बढ़ीं।" },
-      image: P("bride-portrait.jpg", "Ishita in her bridal lehenga", "विवाह के लहंगे में इशिता", "50% 24%"),
-    },
-    {
-      role: { en: "The groom", hi: "वर" },
-      name: { en: "Aditya", hi: "आदित्य" },
-      line: { en: "Investment analyst in Mumbai, born and raised in Udaipur.", hi: "मुंबई में इन्वेस्टमेंट एनालिस्ट, उदयपुर में जन्मे और पले-बढ़े।" },
-      image: P("groom-portrait.jpg", "Aditya in his sherwani and safa", "शेरवानी और साफ़े में आदित्य", "62% 26%"),
-    },
-  ],
+  portraits: [],
   milestones: [
     { year: "2019", text: { en: "Met at a friend’s sangeet in Jaipur.", hi: "जयपुर में एक दोस्त के संगीत में मुलाक़ात।" } },
     { year: "2021", text: { en: "Mumbai and Bengaluru, and a lot of weekend flights.", hi: "मुंबई और बेंगलुरु, और ढेरों वीकेंड फ़्लाइट्स।" } },
@@ -108,7 +96,7 @@ export const wedding: WeddingConfig = {
     { title: { en: "Seasons", hi: "छठा फेरा, ऋतुएँ" }, text: { en: "We will stand together through every season of life.", hi: "हम जीवन की हर ऋतु में साथ खड़े रहेंगे।" } },
     { title: { en: "Friendship", hi: "सातवाँ फेरा, मित्रता" }, text: { en: "We will be friends for life, bound for seven lifetimes.", hi: "हम सदा मित्र रहेंगे, सात जन्मों के बंधन में।" } },
   ],
-  signatureImage: P("forehead-touch.jpg", "", "", "50% 30%"),
+  signatureImage: P("diyas.jpg", "", "", "55% 50%", 937),
 
   events: [
     {
@@ -121,6 +109,7 @@ export const wedding: WeddingConfig = {
       dressCode: { en: "Shades of yellow", hi: "पीले रंग के परिधान" },
       swatch: "#E3B23C",
       icon: "haldi",
+      image: P("marigold-garlands.jpg", "Marigold and jasmine garlands", "गेंदे और मोगरे की लड़ियाँ", "50% 45%"),
     },
     {
       id: "mehendi",
@@ -132,7 +121,7 @@ export const wedding: WeddingConfig = {
       dressCode: { en: "Greens and florals", hi: "हरे और फूलों वाले परिधान" },
       swatch: "#5F7F4A",
       icon: "mehendi",
-      image: P("mehendi-laughter.jpg", "Laughter and mehendi", "मेहंदी की रस्म और हँसी", "50% 35%"),
+      image: P("henna.jpg", "Mehendi being drawn on a hand with a henna cone", "हाथों पर रची जाती मेहंदी", "50% 62%"),
     },
     {
       id: "sangeet",
@@ -144,7 +133,7 @@ export const wedding: WeddingConfig = {
       dressCode: { en: "Indo-western", hi: "इंडो-वेस्टर्न" },
       swatch: "#8E3B5E",
       icon: "sangeet",
-      image: P("couple-lights.jpg", "The couple under the string lights", "रोशनी के नीचे नवदंपति", "50% 40%", true),
+      image: P("kathputli.jpg", "Rajasthani kathputli puppets", "राजस्थानी कठपुतलियाँ", "50% 30%"),
     },
     {
       id: "vivah",
@@ -158,7 +147,7 @@ export const wedding: WeddingConfig = {
       swatch: "#B3262E",
       icon: "wedding",
       note: { en: "Baraat welcome at 7:30 PM, dinner through the evening.", hi: "बारात स्वागत शाम 7:30 बजे, भोजन पूरी शाम।" },
-      image: P("varmala.jpg", "The varmala", "वरमाला", "50% 35%", true),
+      image: P("havan.jpg", "The sacred fire, lit for the pheras", "फेरों के लिए प्रज्वलित पवित्र अग्नि", "45% 50%"),
     },
     {
       id: "reception",
@@ -170,11 +159,11 @@ export const wedding: WeddingConfig = {
       dressCode: { en: "Royal formal", hi: "शाही औपचारिक" },
       swatch: "#CDA453",
       icon: "reception",
-      image: P("venue-evening.jpg", "The reception venue lit for the evening", "शाम के लिए सजा स्वागत स्थल", "50% 55%", true),
+      image: P("sheesh-mahal.jpg", "Mirror-work ceiling and cusped arches of a palace hall", "शीशे की नक्काशी वाली छत और मेहराबें", "50% 100%"),
     },
   ],
 
-  // Experience first: no photo collage. Photos live in the gate, hero and event cards only.
+  // Experience first: no photo collage. Photos live in the gate, hero, Saat Phere backdrop and event cards only.
   gallery: [],
 
   info: [

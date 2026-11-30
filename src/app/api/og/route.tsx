@@ -7,9 +7,9 @@ import { formatDate } from "@/engine/lib/dates";
 import { sanitizeGuest } from "@/engine/lib/guest";
 
 /*
- * Link preview image for WhatsApp, Instagram DMs and iMessage: the couple's photo,
- * the guest's own name, the names and the date. Rendered as PNG by next/og, then
- * re-encoded to JPEG so it stays well under WhatsApp's ~300 KB preview limit.
+ * Link preview image for WhatsApp, Instagram DMs and iMessage: the palace door the guest
+ * is about to open, the guest's own name, the names and the date. Rendered as PNG by
+ * next/og, then re-encoded to JPEG so it stays well under WhatsApp's ~300 KB preview limit.
  */
 
 const LATIN =
@@ -39,7 +39,7 @@ function loadFonts() {
 }
 
 // The photo never changes per request: read it once, from the project root so it is traced into the function.
-const photo = `data:image/jpeg;base64,${await readFile(join(process.cwd(), "public/photos/og-couple.jpg"), "base64")}`;
+const photo = `data:image/jpeg;base64,${await readFile(join(process.cwd(), "public/photos/og-side.jpg"), "base64")}`;
 
 // next/og cannot shape Devanagari conjuncts, so the invocation is pre-rendered at 2x by the
 // workspace script og-invocation.mjs (wedding-invite-engine skill) and shown at half size.

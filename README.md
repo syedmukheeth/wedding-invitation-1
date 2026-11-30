@@ -12,6 +12,7 @@ A cinematic wedding invitation website for a North Indian Hindu wedding in Udaip
 **Design rules**
 - Palette: sindoor-black and ivory with one antique-gold accent. No glows.
 - Gradient foil only on the couple's names.
+- Photos show places and ritual objects only (palace doors, marigold, henna, kathputli, the sacred fire, a sheesh mahal), never posed couple shots.
 - No dashes in any copy.
 
 ## Run it
