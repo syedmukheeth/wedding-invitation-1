@@ -1,20 +1,53 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getWedding } from "@/content/get-wedding";
-import { GuestLine } from "@/engine/components/GuestLine";
-import { InviteApp } from "@/engine/components/InviteApp";
 import { formatDate } from "@/engine/lib/dates";
 import { sanitizeGuest } from "@/engine/lib/guest";
+import type { Lang, ResolvedWedding } from "@/engine/types";
+import { FilmApp } from "@/film/FilmApp";
+import type { FilmGuest } from "@/film/guest";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-/** WhatsApp/Facebook previews read these tags; the guest's name goes into the title and the image. */
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+/**
+ * Demo personalisation from the link:
+ * `?to=Ramesh Sharma ji&rel=Mama ji&f=1&s=4&e=haldi,vivah&lang=hi`
+ * Client weddings use a stored guest behind an unguessable token instead.
+ */
+function guestFrom(params: Record<string, string | string[] | undefined>, w: ResolvedWedding): FilmGuest {
+  const seats = Number.parseInt(one(params.s) ?? "", 10);
+  const ids = new Set(w.events.map((e) => e.id));
+  const events = (one(params.e) ?? "")
+    .split(",")
+    .map((x) => x.trim())
+    .filter((x) => ids.has(x));
+  return {
+    name: sanitizeGuest(params.to),
+    relation: sanitizeGuest(params.rel),
+    family: one(params.f) === "1",
+    seats: Number.isFinite(seats) && seats > 0 ? Math.min(seats, 20) : null,
+    events: events.length ? events : null,
+  };
+}
+
+/** The guest's language first, when the link names one this wedding offers. */
+function withLang(w: ResolvedWedding, raw: string | undefined): ResolvedWedding {
+  const l = raw as Lang | undefined;
+  if (!l || !w.languages.includes(l) || w.languages[0] === l) return w;
+  return { ...w, languages: [l, ...w.languages.filter((x) => x !== l)] };
+}
+
+/** WhatsApp/Facebook previews read these tags: the film is titled with the guest's name. */
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
   const w = await getWedding();
-  const guest = sanitizeGuest((await searchParams).to);
-  const names = `${w.couple.a.short.en} & ${w.couple.b.short.en}`;
-  const title = guest ? `${guest}, you are invited · ${names}` : `${names} · Wedding invitation`;
-  const description = `${formatDate(w.weddingDate, "en", { weekday: true })}, ${w.city.en}. Tap to open your invitation.`;
+  const params = await searchParams;
+  const guest = sanitizeGuest(params.to);
+  const call = sanitizeGuest(params.rel) ?? guest;
+  const names = `${w.couple.a.short.en} and ${w.couple.b.short.en}`;
+  const title = call ? `A film for ${call}: ${names}, the wedding` : `${names}: the wedding film`;
+  const description = `${formatDate(w.weddingDate, "en", { weekday: true })}, ${w.city.en}. Tap to play your invitation.`;
   const image = guest ? `/api/og?to=${encodeURIComponent(guest)}` : "/api/og";
   return {
     title,
@@ -24,18 +57,22 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   };
 }
 
-/** Reads ?to= at request time; streamed into the prerendered shell. */
-async function GuestFromParams({ searchParams }: { searchParams: SearchParams }) {
-  const name = sanitizeGuest((await searchParams).to);
-  return <GuestLine name={name} />;
+async function PersonalFilm({ searchParams }: { searchParams: SearchParams }) {
+  const [w, params] = await Promise.all([getWedding(), searchParams]);
+  return <FilmApp wedding={withLang(w, one(params.lang))} guest={guestFrom(params, w)} />;
 }
 
-export default async function Page({ searchParams }: { searchParams: SearchParams }) {
-  const wedding = await getWedding();
-  const guestLine = (
-    <Suspense fallback={<GuestLine name={null} pending />}>
-      <GuestFromParams searchParams={searchParams} />
+/** Black studio screen while the guest's name streams in, so a wrong name never flashes. */
+const Blank = () => (
+  <div className="film">
+    <div className="title-screen" />
+  </div>
+);
+
+export default function Page({ searchParams }: { searchParams: SearchParams }) {
+  return (
+    <Suspense fallback={<Blank />}>
+      <PersonalFilm searchParams={searchParams} />
     </Suspense>
   );
-  return <InviteApp wedding={wedding} guestLine={guestLine} />;
 }

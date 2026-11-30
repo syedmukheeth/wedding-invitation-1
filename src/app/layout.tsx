@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <noscript>
-          <style>{".gate{display:none!important}html.scroll-locked,html.scroll-locked body{overflow:auto!important}"}</style>
+          <style>{".title-screen{display:none!important}.cue{opacity:1!important;transform:none!important}"}</style>
         </noscript>
       </body>
     </html>
