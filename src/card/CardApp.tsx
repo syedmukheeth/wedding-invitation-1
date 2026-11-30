@@ -1,17 +1,20 @@
 "use client";
 
+/**
+ * Card-first invitation: an addressed envelope, then the card as four leaves.
+ * Phone: one leaf at a time, swiped like a booklet. PC (1024px and up): two leaves side by side, an opened gatefold.
+ * The culture lives in `@/card-site` (envelope, the card's own wording, the ritual page, palette).
+ * Shared by every design: keep identical across sites.
+ */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { EnvelopeFront, InvitationLeaf, RitualLeaf } from "@/card-site/parts";
+import { S } from "@/card-site/strings";
 import { LangProvider, useLang } from "@/engine/lib/i18n";
 import type { ResolvedWedding } from "@/engine/types";
-import { ForYouLeaf, FunctionsLeaf, InvitationLeaf, PheraLeaf } from "./leaves";
-import { C } from "./strings";
+import { ForYouLeaf, FunctionsLeaf } from "./shared-leaves";
 
 type Stage = "closed" | "opening" | "open";
 
-/**
- * Card-first invitation: an addressed envelope tied with mauli, then the patrika as leaves.
- * Phone: one leaf at a time, swiped like a booklet. PC (1024px and up): two leaves side by side, like an opened gatefold.
- */
 export function CardApp({ wedding, address }: { wedding: ResolvedWedding; address: ReactNode }) {
   return (
     <LangProvider languages={wedding.languages}>
@@ -20,8 +23,11 @@ export function CardApp({ wedding, address }: { wedding: ResolvedWedding; addres
   );
 }
 
+const isWide = () => window.matchMedia("(min-width: 1024px)").matches;
+const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function Card({ w, address }: { w: ResolvedWedding; address: ReactNode }) {
-  const { lang, languages, setLang, pick } = useLang();
+  const { lang, languages, setLang, pick, dir } = useLang();
   const [stage, setStage] = useState<Stage>("closed");
   const [elder, setElder] = useState(false);
   const [active, setActive] = useState(0);
@@ -29,25 +35,22 @@ function Card({ w, address }: { w: ResolvedWedding; address: ReactNode }) {
 
   const open = () => {
     if (stage !== "closed") return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return setStage("open");
+    if (reduced()) return setStage("open");
     setStage("opening");
     window.setTimeout(() => setStage("open"), 1700);
   };
 
   const leaves = () => Array.from(track.current?.querySelectorAll<HTMLElement>(".pk-leaf") ?? []);
-  const isWide = () => window.matchMedia("(min-width: 1024px)").matches;
 
   const go = useCallback((i: number) => {
     const el = track.current;
-    const list = leaves();
+    const list = Array.from(el?.querySelectorAll<HTMLElement>(".pk-leaf") ?? []);
     if (!el || !list.length) return;
     const idx = Math.max(0, Math.min(list.length - 1, i));
     const wide = isWide();
     const target = list[wide ? idx - (idx % 2) : idx];
     const left = target.offsetLeft - (wide ? (el.clientWidth - 2 * target.offsetWidth) / 2 : (el.clientWidth - target.offsetWidth) / 2);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
+    el.scrollTo({ left, behavior: reduced() ? "auto" : "smooth" });
   }, []);
 
   // Which leaf is in front: the one whose centre is nearest the middle of the track.
@@ -94,66 +97,50 @@ function Card({ w, address }: { w: ResolvedWedding; address: ReactNode }) {
   }, [stage, active, go]);
 
   const other = languages.find((l) => l !== lang);
+  const leafContent = [<InvitationLeaf key="i" w={w} />, <FunctionsLeaf key="f" w={w} />, <RitualLeaf key="r" w={w} />, <ForYouLeaf key="y" w={w} />];
 
   return (
     <div className={`card-root${elder ? " elder" : ""}`} data-lang={lang} data-stage={stage}>
       {stage !== "open" ? (
-        <div className="env-stage">
-          <button type="button" className="envelope" onClick={open} aria-label={pick(C.open)}>
-            <span className="env-flap" aria-hidden />
-            <span className="env-tilak" aria-hidden />
-            <span className="env-border" aria-hidden />
-            <span className="env-front">
-              <span className="env-title" lang="hi">
-                ॥ शुभ विवाह ॥
-              </span>
-              {address}
-              <span className="env-from">
-                {pick(w.couple.a.short)} {pick(C.with)} {pick(w.couple.b.short)}
-              </span>
-            </span>
-            <span className="mauli" aria-hidden>
-              <span className="mauli-knot" />
-            </span>
+        <div className="ev-stage">
+          <button type="button" className="envelope" onClick={open} aria-label={pick(S.open)}>
+            <EnvelopeFront w={w} address={address} />
           </button>
-          <p className="env-hint">{pick(C.open)}</p>
+          <p className="ev-hint">{pick(S.open)}</p>
         </div>
       ) : null}
 
       <div className="card-stage" aria-hidden={stage === "closed" || undefined}>
         <header className="card-bar">
-          <span className="card-mono" lang="hi">
-            {pick(w.couple.a.short)} {pick(C.with)} {pick(w.couple.b.short)}
+          <span className="card-mono">
+            {pick(w.couple.a.short)} {pick(S.with)} {pick(w.couple.b.short)}
           </span>
           <span className="card-tools">
             {other ? (
               <button type="button" onClick={() => setLang(other)} lang={other}>
-                {C.switchTo[lang === "hi" ? "hi" : "en"]}
+                {S.switchTo[other] ?? other.toUpperCase()}
               </button>
             ) : null}
             <button type="button" aria-pressed={elder} onClick={() => setElder((v) => !v)}>
-              <span aria-hidden className="aa">Aa</span> {pick(C.largeText)}
+              <span aria-hidden className="aa">
+                Aa
+              </span>{" "}
+              {pick(S.largeText)}
             </button>
           </span>
         </header>
 
-        <div className="leaf-track" ref={track}>
-          <section className="pk-leaf" aria-label={pick(C.leaves[0])}>
-            <InvitationLeaf w={w} />
-          </section>
-          <section className="pk-leaf" aria-label={pick(C.leaves[1])}>
-            <FunctionsLeaf w={w} />
-          </section>
-          <section className="pk-leaf" aria-label={pick(C.leaves[2])}>
-            <PheraLeaf w={w} />
-          </section>
-          <section className="pk-leaf" aria-label={pick(C.leaves[3])}>
-            <ForYouLeaf w={w} />
-          </section>
+        {/* The track always scrolls left to right; each leaf reads in its own direction. */}
+        <div className="leaf-track" ref={track} dir="ltr">
+          {leafContent.map((content, i) => (
+            <section key={i} className="pk-leaf" aria-label={pick(S.leaves[i])} dir={dir}>
+              {content}
+            </section>
+          ))}
         </div>
 
-        <nav className="leaf-tabs" aria-label={pick(C.turn)}>
-          {C.leaves.map((label, i) => (
+        <nav className="leaf-tabs" aria-label={pick(S.turn)}>
+          {S.leaves.map((label, i) => (
             <button
               key={label.en}
               type="button"

@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <noscript>
-          <style>{".env-stage{display:none!important}"}</style>
+          <style>{".ev-stage{display:none!important}"}</style>
         </noscript>
       </body>
     </html>

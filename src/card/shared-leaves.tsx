@@ -1,69 +1,18 @@
 "use client";
 
+/**
+ * Leaves every design shares: the function inserts and the "for you" page (reply, travel, hosts).
+ * Shared by every design: keep identical across sites.
+ */
 import Image from "next/image";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { S } from "@/card-site/strings";
 import { formatDate, formatTime, formatTimeRange, googleCalendarUrl } from "@/engine/lib/dates";
 import { useLang } from "@/engine/lib/i18n";
-import type { ResolvedEvent, ResolvedWedding } from "@/engine/types";
-import { C } from "./strings";
+import type { Lang, ResolvedEvent, ResolvedWedding } from "@/engine/types";
 
-/* ---------- Leaf 1: the patrika itself ---------- */
-
-export function InvitationLeaf({ w }: { w: ResolvedWedding }) {
-  const { pick, lang } = useLang();
-  const main = w.events.find((e) => e.highlight) ?? w.events.find((e) => e.dayOffset === 0) ?? w.events[0];
-  const [groom, bride] = w.families;
-
-  return (
-    <div className="patrika">
-      {w.invocation ? (
-        <header className="pk-invocation" lang="hi">
-          <p className="pk-mantra">{w.invocation.line}</p>
-          {w.invocation.sub ? <p className="pk-shloka">{w.invocation.sub}</p> : null}
-        </header>
-      ) : null}
-
-      <h1 className="pk-title" lang={lang}>{pick(C.shubhVivah)}</h1>
-
-      {w.blessings ? <p className="pk-small">{pick(w.blessings)}</p> : null}
-      <p className="pk-body">{pick(w.invitation)}</p>
-
-      <div className="pk-couple">
-        {groom ? (
-          <>
-            <p className="pk-name">{pick(groom.child)}</p>
-            <p className="pk-small">
-              {pick(C.sonOf)} {pick(groom.parents)}
-            </p>
-          </>
-        ) : null}
-        <p className="pk-with">{pick(C.with)}</p>
-        {bride ? (
-          <>
-            <p className="pk-name">{pick(bride.child)}</p>
-            <p className="pk-small">
-              {pick(C.daughterOf)} {pick(bride.parents)}
-            </p>
-          </>
-        ) : null}
-      </div>
-
-      <div className="pk-rule" aria-hidden />
-
-      <p className="pk-date">{formatDate(main.date, lang, { weekday: true })}</p>
-      {main.highlight ? (
-        <p className="pk-muhurat">
-          {pick(main.highlight.label)}, {formatTime(main.highlight.time, lang)}
-        </p>
-      ) : null}
-      <p className="pk-small">
-        {pick(main.venue.name)}, {pick(w.city)}
-      </p>
-    </div>
-  );
-}
-
-/* ---------- Leaf 2: one insert per function ---------- */
+/** Day and month in the reader's language, with Western digits (what Indian cards print). */
+const LOCALE: Record<Lang, string> = { en: "en-IN", hi: "hi-IN-u-nu-latn", te: "te-IN-u-nu-latn", ur: "ur-IN-u-nu-latn" };
 
 const prefersIcs = () => /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
 
@@ -71,7 +20,7 @@ export function FunctionsLeaf({ w }: { w: ResolvedWedding }) {
   const { pick } = useLang();
   return (
     <div className="pk-inner">
-      <h2 className="pk-heading">{pick(C.leaves[1])}</h2>
+      <h2 className="pk-heading">{pick(S.leaves[1])}</h2>
       <ol className="inserts">
         {w.events.map((e, i) => (
           <Insert key={e.id} e={e} w={w} open={i === 0} />
@@ -85,8 +34,8 @@ function Insert({ e, w, open }: { e: ResolvedEvent; w: ResolvedWedding; open: bo
   const { t, pick, lang, languages } = useLang();
   const other = languages.find((l) => l !== lang);
   const day = new Date(`${e.date}T12:00:00${w.utcOffset}`);
-  const dayNum = new Intl.DateTimeFormat(lang === "hi" ? "hi-IN-u-nu-latn" : "en-IN", { day: "numeric", timeZone: w.timeZone }).format(day);
-  const month = new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : "en-IN", { month: "short", timeZone: w.timeZone }).format(day);
+  const dayNum = new Intl.DateTimeFormat(LOCALE[lang], { day: "numeric", timeZone: w.timeZone }).format(day);
+  const month = new Intl.DateTimeFormat(LOCALE[lang], { month: "short", timeZone: w.timeZone }).format(day);
 
   const addToCalendar = () => {
     if (prefersIcs()) window.location.href = `/api/ics?event=${encodeURIComponent(e.id)}`;
@@ -151,54 +100,6 @@ function Insert({ e, w, open }: { e: ResolvedEvent; w: ResolvedWedding; open: bo
     </li>
   );
 }
-
-/* ---------- Leaf 3: the seven pheras, one diya per promise ---------- */
-
-function Diya({ lit }: { lit: boolean }) {
-  return (
-    <svg viewBox="-14 -18 28 32" className={lit ? "diya lit" : "diya"} aria-hidden>
-      <path className="diya-flame" d="M0-16C5-10 6-4 0 0.5C-6-4-5-10 0-16Z" />
-      <path className="diya-bowl" d="M-11 2H11C10 8.5 6 12 0 12S-10 8.5-11 2Z" />
-    </svg>
-  );
-}
-
-export function PheraLeaf({ w }: { w: ResolvedWedding }) {
-  const { pick } = useLang();
-  const vows = w.vows ?? [];
-  const [lit, setLit] = useState<boolean[]>(() => vows.map(() => false));
-  const all = lit.length > 0 && lit.every(Boolean);
-
-  return (
-    <div className="pk-inner">
-      <h2 className="pk-heading">{pick(C.pheraTitle)}</h2>
-      <p className="pk-body pk-center">{pick(C.pheraIntro)}</p>
-      <ol className="vows">
-        {vows.map((v, i) => (
-          <li key={i}>
-            <button
-              type="button"
-              className="vow-btn"
-              aria-pressed={lit[i]}
-              onClick={() => setLit((s) => s.map((x, j) => (j === i ? true : x)))}
-            >
-              <Diya lit={lit[i]} />
-              <span className="vow-text">
-                <span className="vow-title">{pick(v.title)}</span>
-                <span className="vow-line">{pick(v.text)}</span>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ol>
-      <p className={all ? "vow-finale shown" : "vow-finale"} aria-live="polite">
-        {all ? pick(C.bound) : ""}
-      </p>
-    </div>
-  );
-}
-
-/* ---------- Leaf 4: reply, travel, the hosts ---------- */
 
 type Status = "idle" | "sending" | "done" | "error";
 const noSubscribe = () => () => {};
@@ -296,12 +197,22 @@ export function ForYouLeaf({ w }: { w: ResolvedWedding }) {
 
       <div className="pk-rule" aria-hidden />
 
-      <h3 className="pk-subheading">{pick(C.travel)}</h3>
+      <h3 className="pk-subheading">{pick(S.travel)}</h3>
       <dl className="notes">
         {w.info.map((n) => (
           <div key={n.title.en}>
             <dt>{pick(n.title)}</dt>
-            <dd>{pick(n.body)}</dd>
+            <dd>
+              {pick(n.body)}
+              {n.link ? (
+                <>
+                  {" "}
+                  <a href={n.link.href} target="_blank" rel="noopener noreferrer">
+                    {pick(n.link.label)}
+                  </a>
+                </>
+              ) : null}
+            </dd>
           </div>
         ))}
       </dl>
