@@ -48,8 +48,8 @@ export const wedding: WeddingConfig = {
   city: { en: "Udaipur, Rajasthan", hi: "उदयपुर, राजस्थान" },
 
   invitation: {
-    en: "With the blessings of our elders, the Rathore and Agarwal families invite you to the wedding of their children.",
-    hi: "बड़ों के आशीर्वाद से, राठौड़ एवं अग्रवाल परिवार आपको अपने बच्चों के शुभ विवाह में सादर आमंत्रित करते हैं।",
+    en: "The Rathore and Agarwal families request the pleasure of your company at the wedding of their children.",
+    hi: "राठौड़ एवं अग्रवाल परिवार अपने बच्चों के शुभ विवाह में आपको सादर आमंत्रित करते हैं।",
   },
   blessings: {
     en: "With the blessings of Smt. Shanti Devi and Late Shri Prithvi Singh Rathore, and Smt. Kamla Devi and Shri Mohan Lal Agarwal",

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../engine/engine.css";
+@import "../card/card.css";
 
 /*
  * Design 1, Royal Palace Night ("sindoor night").
