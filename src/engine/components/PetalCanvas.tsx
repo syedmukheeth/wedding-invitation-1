@@ -4,7 +4,7 @@ import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 
 export interface PetalHandle {
   /** One-shot burst (gate opening, RSVP sent). */
-  burst: (opts?: { x?: number; y?: number; count?: number }) => void;
+  burst: (opts?: { x?: number; y?: number; count?: number; scale?: number }) => void;
   /** Keep roughly `count` petals drifting down; 0 stops. */
   ambient: (count: number) => void;
 }
@@ -142,7 +142,7 @@ export function PetalCanvas({ colors, ref }: { colors: string[]; ref?: Ref<Petal
   };
 
   useImperativeHandle(ref, () => ({
-    burst({ x, y, count = 90 } = {}) {
+    burst({ x, y, count = 90, scale = 1 } = {}) {
       const st = s.current;
       if (st.reduced) return;
       const cx = x ?? st.w / 2;
@@ -151,6 +151,7 @@ export function PetalCanvas({ colors, ref }: { colors: string[]; ref?: Ref<Petal
         const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.35;
         const speed = 5 + Math.random() * 9;
         const p = make(cx, cy, false);
+        p.size *= scale;
         p.vx = Math.cos(angle) * speed;
         p.vy = Math.sin(angle) * speed;
         st.petals.push(p);

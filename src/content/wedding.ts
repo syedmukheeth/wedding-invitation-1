@@ -174,15 +174,8 @@ export const wedding: WeddingConfig = {
     },
   ],
 
-  gallery: [
-    P("couple-palace-arches.jpg", "Aditya and Ishita under the palace arches", "महल के मेहराबों के नीचे आदित्य और इशिता", "50% 35%"),
-    P("forehead-touch.jpg", "A quiet moment before the pheras", "फेरों से पहले एक शांत पल", "50% 30%"),
-    P("bride-closeup.jpg", "Ishita in her wedding jewellery", "विवाह के गहनों में इशिता", "50% 30%"),
-    P("couple-close.jpg", "Ishita and Aditya on the wedding day", "विवाह के दिन इशिता और आदित्य", "50% 25%"),
-    P("bride-window-light.jpg", "Ishita by the window", "खिड़की के पास इशिता", "50% 30%"),
-    P("couple-hall.jpg", "The couple in the darbar hall", "दरबार हॉल में नवदंपति", "50% 40%"),
-    P("bride-reading.jpg", "Ishita on the wedding morning", "विवाह की सुबह इशिता", "50% 30%"),
-  ],
+  // Experience first: no photo collage. Photos live in the gate, hero and event cards only.
+  gallery: [],
 
   info: [
     {

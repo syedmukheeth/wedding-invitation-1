@@ -10,6 +10,11 @@ export { Intro } from "./Intro";
 export { SignatureScene } from "./SignatureScene";
 export { ArchFrame, Divider, EventIcon, InfoIcon, Mandala } from "./ornaments";
 
+import type { ThemeOverrides } from "@/engine/components/overrides";
+
+/** Design 1 uses every engine section as is. */
+export const overrides: ThemeOverrides = {};
+
 export const theme = {
   name: "Royal Palace Night",
   /** Marigold and rose petal colours for the gate burst. */

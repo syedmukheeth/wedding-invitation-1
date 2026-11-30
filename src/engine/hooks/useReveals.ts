@@ -10,9 +10,12 @@ import { gsap, MOTION, ScrollTrigger, useGSAP } from "../lib/gsap";
 export function useReveals(scope: RefObject<HTMLElement | null>) {
   useGSAP(
     () => {
+      // Sections with nothing to show render null; skip them quietly.
+      const root = scope.current;
+      if (!root) return;
       const mm = gsap.matchMedia();
       mm.add(MOTION.animate, () => {
-        const els = gsap.utils.toArray<HTMLElement>("[data-reveal]", scope.current);
+        const els = gsap.utils.toArray<HTMLElement>("[data-reveal]", root);
         if (!els.length) return;
         gsap.set(els, { autoAlpha: 0, y: 28 });
         ScrollTrigger.batch(els, {

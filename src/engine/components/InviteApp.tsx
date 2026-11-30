@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState, type ReactNode } from "react";
-import { Intro, SignatureScene, theme } from "@/theme";
+import { Intro, overrides, SignatureScene, theme } from "@/theme";
 import { AudioProvider, useAudio } from "../lib/audio";
 import { ScrollTrigger } from "../lib/gsap";
 import { LangProvider, useLang } from "../lib/i18n";
@@ -18,6 +18,15 @@ import { Gallery } from "./sections/Gallery";
 import { Hero } from "./sections/Hero";
 import { Info } from "./sections/Info";
 import { Rsvp } from "./sections/Rsvp";
+
+const HeroSection = overrides.Hero ?? Hero;
+const FamiliesSection = overrides.Families ?? Families;
+const CoupleSection = overrides.Couple ?? Couple;
+const EventsSection = overrides.Events ?? Events;
+const GallerySection = overrides.Gallery ?? Gallery;
+const InfoSection = overrides.Info ?? Info;
+const RsvpSection = overrides.Rsvp ?? Rsvp;
+const FooterSection = overrides.Footer ?? Footer;
 
 export function InviteApp({ wedding, guestLine }: { wedding: ResolvedWedding; guestLine: ReactNode }) {
   return (
@@ -51,6 +60,8 @@ function Invite({ wedding, guestLine }: { wedding: ResolvedWedding; guestLine: R
     requestAnimationFrame(() => ScrollTrigger.refresh());
   }, []);
 
+  const signature = <SignatureScene wedding={wedding} />;
+
   return (
     <FxProvider petals={petals}>
       <div className="invite-root" data-lang={lang} lang={lang} dir={dir}>
@@ -65,15 +76,16 @@ function Invite({ wedding, guestLine }: { wedding: ResolvedWedding; guestLine: R
           />
         )}
         <main inert={!revealed}>
-          <Hero wedding={wedding} guestLine={guestLine} revealed={revealed} />
-          <Families wedding={wedding} />
-          <Couple wedding={wedding} />
-          <SignatureScene wedding={wedding} />
-          <Events wedding={wedding} />
-          <Gallery wedding={wedding} />
-          <Info wedding={wedding} />
-          {wedding.rsvp.enabled ? <Rsvp wedding={wedding} /> : null}
-          <Footer wedding={wedding} />
+          <HeroSection wedding={wedding} guestLine={guestLine} revealed={revealed} />
+          {overrides.signatureFirst ? signature : null}
+          <FamiliesSection wedding={wedding} />
+          <CoupleSection wedding={wedding} />
+          {overrides.signatureFirst ? null : signature}
+          <EventsSection wedding={wedding} />
+          <GallerySection wedding={wedding} />
+          <InfoSection wedding={wedding} />
+          {wedding.rsvp.enabled ? <RsvpSection wedding={wedding} /> : null}
+          <FooterSection wedding={wedding} />
         </main>
         <FloatingControls wedding={wedding} visible={revealed} />
         <PetalCanvas ref={petals} colors={[...theme.petalColors]} />

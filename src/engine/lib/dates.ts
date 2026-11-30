@@ -2,7 +2,7 @@ import type { Lang, ResolvedEvent, ResolvedWedding, WeddingConfig } from "../typ
 
 /*
  * All date text is formatted by hand (not Intl) so server and browser output
- * is byte-identical — Intl differs between ICU builds and breaks hydration.
+ * is byte-identical: Intl differs between ICU builds and breaks hydration.
  */
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -112,6 +112,55 @@ export function formatTimeRange(start: string, end: string | undefined, lang: La
       return `${a} to ${b}`;
   }
 }
+
+/*
+ * Client-only helpers (call after mount): they depend on the browser's ICU data
+ * or time zone, so rendering them on the server would break hydration.
+ */
+
+/** Hijri (Umm al-Qura) date for a "YYYY-MM-DD" day, e.g. "13 Shaʻban 1448 AH". Moon sighting can shift it by a day. */
+export function hijriDate(date: string, lang: Lang) {
+  const locale = lang === "ur" ? "ur-u-ca-islamic-umalqura-nu-latn" : "en-u-ca-islamic-umalqura";
+  try {
+    return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+      new Date(`${date}T12:00:00Z`),
+    );
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * The guest's own time zone, or null when their clock reads the same as the venue's.
+ * Compares wall-clock time, not zone names, so aliases like Asia/Calcutta match Asia/Kolkata.
+ */
+export function guestZone(venueZone: string, at: Date = new Date()) {
+  try {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (!zone) return null;
+    const wall = (z: string) =>
+      new Intl.DateTimeFormat("en-US", { timeZone: z, day: "numeric", hour: "numeric", minute: "numeric", hour12: false }).format(at);
+    return wall(zone) === wall(venueZone) ? null : zone;
+  } catch {
+    return null;
+  }
+}
+
+/** "Sat, Feb 6, 5:30 AM" in a given IANA zone. */
+export function timeInZone(iso: string, zone: string) {
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: zone,
+  }).format(new Date(iso));
+}
+
+/** "Toronto" from "America/Toronto". */
+export const zoneCity = (zone: string) => zone.split("/").pop()?.replace(/_/g, " ") ?? zone;
 
 export function countdownParts(targetISO: string, nowMs: number) {
   const target = Date.parse(targetISO);

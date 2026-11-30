@@ -1,4 +1,4 @@
-/** Deterministic PRNG (mulberry32) — same output on server and client, so decorative randomness never breaks hydration. */
+/** Deterministic PRNG (mulberry32): same output on server and client, so decorative randomness never breaks hydration. */
 export function seeded(seed: number) {
   let a = seed >>> 0;
   return () => {

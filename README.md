@@ -7,7 +7,7 @@ A cinematic wedding invitation website for a North Indian Hindu wedding in Udaip
 - **Their own name.** `?to=Sharma%20Family` prints "Dear Sharma Family" on the gate and in the hero. The WhatsApp link preview shows it too, via `/api/og`.
 - **English and Hindi**, switched from the floating button.
 - **Saat Phere.** A pinned scroll scene: each round of scrolling walks the couple around the sacred fire, lights a diya and shows one of the seven promises.
-- **The details.** Countdown to the phera muhurat, all events with time and dress code, Add to calendar (Google Calendar, or an .ics file on iPhone and Mac), directions, gallery, travel notes and RSVP.
+- **The details.** Countdown to the phera muhurat, all events with time and dress code, Add to calendar (Google Calendar, or an .ics file on iPhone and Mac), directions, travel notes and RSVP.
 
 **Design rules**
 - Palette: sindoor-black and ivory with one antique-gold accent. No glows.

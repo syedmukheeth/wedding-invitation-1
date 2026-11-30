@@ -51,6 +51,7 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
             scrub: 0.7,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            onToggle: (self) => root.current?.classList.toggle("agni-live", self.isActive),
           },
         });
 

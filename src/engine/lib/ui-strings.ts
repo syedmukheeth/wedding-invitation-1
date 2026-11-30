@@ -18,7 +18,7 @@ export const UI = {
   },
   dear: { en: "Dear", hi: "प्रिय", te: "ప్రియమైన", ur: "عزیز" },
   defaultGuest: { en: "family and friends", hi: "स्वजन", te: "బంధుమిత్రులు", ur: "اہلِ خانہ و احباب" },
-  amp: { en: "&", hi: "संग", te: "&", ur: "&" },
+  amp: { en: "&", hi: "संग", te: "&", ur: "اور" },
   days: { en: "Days", hi: "दिन", te: "రోజులు", ur: "دن" },
   hours: { en: "Hours", hi: "घंटे", te: "గంటలు", ur: "گھنٹے" },
   minutes: { en: "Minutes", hi: "मिनट", te: "నిమిషాలు", ur: "منٹ" },

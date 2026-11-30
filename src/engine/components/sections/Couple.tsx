@@ -34,11 +34,13 @@ export function Couple({ wedding: w }: { wedding: ResolvedWedding }) {
   );
 
   const weddingYear = dateParts(w.weddingDate, "en").year;
+  if (!w.portraits.length && !w.milestones.length) return null;
 
   return (
     <section ref={root} className="relative px-5 py-24" aria-labelledby="couple-title">
-      <SectionHeading id="couple-title" title={t("theCouple")} />
+      <SectionHeading id="couple-title" title={w.portraits.length ? t("theCouple") : t("howItBegan")} />
 
+      {w.portraits.length ? (
       <div className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-4 sm:gap-10">
         {w.portraits.map((p) => (
           <figure key={p.name.en} data-reveal className="text-center">
@@ -65,11 +67,15 @@ export function Couple({ wedding: w }: { wedding: ResolvedWedding }) {
           </figure>
         ))}
       </div>
+      ) : null}
 
-      <div className="mx-auto mt-20 max-w-4xl">
-        <h3 data-reveal className="text-center font-display text-[30px] italic text-ink">
-          {t("howItBegan")}
-        </h3>
+      {w.milestones.length ? (
+      <div className={w.portraits.length ? "mx-auto mt-20 max-w-4xl" : "mx-auto mt-14 max-w-4xl"}>
+        {w.portraits.length ? (
+          <h3 data-reveal className="text-center font-display text-[30px] italic text-ink">
+            {t("howItBegan")}
+          </h3>
+        ) : null}
         <ol className="milestones mt-10 grid gap-0 md:grid-cols-4 md:gap-8">
           {w.milestones.map((m) => (
             <li key={m.year} data-reveal className="milestone">
@@ -81,6 +87,7 @@ export function Couple({ wedding: w }: { wedding: ResolvedWedding }) {
           ))}
         </ol>
       </div>
+      ) : null}
     </section>
   );
 }
