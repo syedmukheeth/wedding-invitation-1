@@ -18,5 +18,5 @@ export const overrides: ThemeOverrides = {};
 export const theme = {
   name: "Royal Palace Night",
   /** Marigold and rose petal colours for the gate burst. */
-  petalColors: ["#E8862A", "#F2A23A", "#F6C453", "#D9681E", "#A3192A"],
+  petalColors: ["#F2A33A", "#F7C077", "#E8862A", "#D9681E", "#C8341E"],
 } as const;

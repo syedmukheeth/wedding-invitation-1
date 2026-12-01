@@ -103,8 +103,7 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
         <div className="phere-shade absolute inset-0" aria-hidden />
 
         <div className="relative z-10 text-center">
-          <p className="font-caps text-[12px] tracking-[0.2em] text-gold">{L("Saat phere", "सात फेरे")}</p>
-          <h2 id="phere-title" className="mt-3 pb-1 font-display text-[clamp(36px,8.5vw,56px)] italic leading-[1.1] text-ink">
+          <h2 id="phere-title" className="mt-3 pb-1 display text-[clamp(36px,8.5vw,56px)] leading-[1.1] text-ink">
             {L("Seven rounds, seven promises", "सात फेरे, सात वचन")}
           </h2>
           <p className="phere-hint mt-2 text-[15px] text-ink-3">
@@ -116,16 +115,16 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
           <svg viewBox="0 0 400 400" className="h-full w-full overflow-visible" aria-hidden>
             <defs>
               <radialGradient id="agni-warmth" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stopColor="#f0a045" stopOpacity="0.32" />
-                <stop offset="1" stopColor="#f0a045" stopOpacity="0" />
+                <stop offset="0" stopColor="#f2a33a" stopOpacity="0.32" />
+                <stop offset="1" stopColor="#f2a33a" stopOpacity="0" />
               </radialGradient>
             </defs>
 
             <circle cx="200" cy="198" r="120" fill="url(#agni-warmth)" />
-            <circle cx="200" cy="200" r={ORBIT_R} fill="none" stroke="#cda453" strokeOpacity="0.45" strokeWidth="0.8" strokeDasharray="1.5 6" />
-            <circle cx="200" cy="200" r={ORBIT_R + 12} fill="none" stroke="#cda453" strokeOpacity="0.18" strokeWidth="0.6" />
+            <circle cx="200" cy="200" r={ORBIT_R} fill="none" stroke="#f2a33a" strokeOpacity="0.45" strokeWidth="0.8" strokeDasharray="1.5 6" />
+            <circle cx="200" cy="200" r={ORBIT_R + 12} fill="none" stroke="#f2a33a" strokeOpacity="0.18" strokeWidth="0.6" />
             {range(12).map((i) => (
-              <path key={i} transform={`rotate(${i * 30} 200 200)`} d="M200 126C210.5 141 210.5 152 200 162C189.5 152 189.5 141 200 126Z" fill="none" stroke="#cda453" strokeOpacity="0.34" strokeWidth="0.8" />
+              <path key={i} transform={`rotate(${i * 30} 200 200)`} d="M200 126C210.5 141 210.5 152 200 162C189.5 152 189.5 141 200 126Z" fill="none" stroke="#f2a33a" strokeOpacity="0.34" strokeWidth="0.8" />
             ))}
 
             {vows.map((_, i) => {
@@ -134,15 +133,15 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
                 <g key={i} transform={`rotate(${deg.toFixed(3)} 200 200)`}>
                   <g transform={`translate(200 ${200 - DIYA_R}) rotate(${(-deg).toFixed(3)})`}>
                     <path className="diya-flame" d="M0-16C5-10 6-4 0 0.5C-6-4-5-10 0-16Z" fill="#f2b955" />
-                    <path d="M-11 2H11C10 8.5 6 12 0 12S-10 8.5-11 2Z" fill="none" stroke="#cda453" strokeWidth="1.1" />
+                    <path d="M-11 2H11C10 8.5 6 12 0 12S-10 8.5-11 2Z" fill="none" stroke="#f2a33a" strokeWidth="1.1" />
                   </g>
                 </g>
               );
             })}
 
-            <rect x="166" y="166" width="68" height="68" fill="none" stroke="#cda453" strokeWidth="1" />
-            <rect x="175" y="175" width="50" height="50" fill="none" stroke="#cda453" strokeOpacity="0.7" strokeWidth="0.8" />
-            <rect x="184" y="184" width="32" height="32" fill="#1a0b0e" stroke="#cda453" strokeOpacity="0.5" strokeWidth="0.8" />
+            <rect x="166" y="166" width="68" height="68" fill="none" stroke="#f2a33a" strokeWidth="1" />
+            <rect x="175" y="175" width="50" height="50" fill="none" stroke="#f2a33a" strokeOpacity="0.7" strokeWidth="0.8" />
+            <rect x="184" y="184" width="32" height="32" fill="#10142a" stroke="#f2a33a" strokeOpacity="0.5" strokeWidth="0.8" />
 
             <g className="agni-core">
               <path className="flame flame-a" d="M200 140C217 159 225 175 219.5 191C216 202 208.5 207 200 207S184 202 180.5 191C175 175 183 159 200 140Z" fill="#d9752a" />
@@ -162,7 +161,7 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
                 cy="200"
                 r={ORBIT_R}
                 fill="none"
-                stroke="#e7cb8e"
+                stroke="#f7c077"
                 strokeOpacity="0.8"
                 strokeWidth="1.6"
                 strokeLinecap="round"
@@ -171,9 +170,9 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
                 transform="rotate(-90 200 200)"
               />
               <g transform={`translate(200 ${200 - ORBIT_R})`}>
-                <path d="M-6 0C-2.5 5.5 2.5 5.5 6 0" stroke="#e7cb8e" strokeWidth="1.2" fill="none" />
-                <circle cx="-6" cy="0" r="5" fill="#e7cb8e" />
-                <circle cx="6" cy="0" r="5" fill="#b3262e" stroke="#e7cb8e" strokeWidth="0.8" />
+                <path d="M-6 0C-2.5 5.5 2.5 5.5 6 0" stroke="#f7c077" strokeWidth="1.2" fill="none" />
+                <circle cx="-6" cy="0" r="5" fill="#f7c077" />
+                <circle cx="6" cy="0" r="5" fill="#b3262e" stroke="#f7c077" strokeWidth="0.8" />
               </g>
             </g>
           </svg>
@@ -182,15 +181,15 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
         <div className="phere-copy relative z-10 mt-6 w-full max-w-md text-center">
           {vows.map((v, i) => (
             <div key={i} className="vow">
-              <p className="font-caps text-[12px] tracking-[0.16em] text-gold">
+              <p className="display text-[18px] text-gold">
                 {i + 1} / {vows.length}
               </p>
-              <h3 className="mt-2 pb-1 font-display text-[clamp(26px,6.5vw,34px)] italic leading-[1.15] text-gold-2">{pick(v.title)}</h3>
+              <h3 className="mt-2 pb-1 display text-[clamp(26px,6.5vw,34px)] leading-[1.15] text-gold-2">{pick(v.title)}</h3>
               <p className="mt-1 text-[18px] leading-relaxed text-ink-2">{pick(v.text)}</p>
             </div>
           ))}
           <div className="finale">
-            <p className="pb-1 font-display text-[clamp(32px,8vw,46px)] italic leading-[1.15] text-gold-2">
+            <p className="pb-1 display text-[clamp(32px,8vw,46px)] leading-[1.15] text-gold-2">
               {L("Bound for seven lifetimes", "सात जन्मों का बंधन")}
             </p>
             <p className="mt-2 text-ink-2">{L("Seven promises, one life together.", "सात वचन, जीवन भर का साथ।")}</p>

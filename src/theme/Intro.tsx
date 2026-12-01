@@ -126,12 +126,12 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
       >
         <span className="gate-ui absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-[max(7svh,28px)]">
           {w.invocation ? <span className="block font-local text-[15px] text-gold-2">{w.invocation.line}</span> : null}
-          <span className="mt-4 block font-display text-[21px] italic text-ink">{guestLine}</span>
+          <span className="mt-4 block display text-[24px] text-ink">{guestLine}</span>
           <span className="mt-1 block text-[15px] text-ink-2">{t("invitedTo")}</span>
-          <span className="foil mt-2 block pb-1 font-display text-[clamp(42px,11.5vw,64px)] italic leading-[1.1]">
+          <span className="foil mt-2 block pb-1 display text-[clamp(48px,13vw,76px)] leading-[1.05]">
             {names}
           </span>
-          <span className="mt-2 block font-caps text-[12px] tracking-[0.14em] text-ink-2">
+          <span className="mt-2 block text-[15px] text-ink-2">
             {formatDate(w.weddingDate, lang)}, {pick(w.city)}
           </span>
         </span>

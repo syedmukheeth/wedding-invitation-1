@@ -2,33 +2,45 @@
 @import "../engine/engine.css";
 
 /*
- * Design 1, Royal Palace Night ("sindoor night").
- * Palette: sindoor-black base, ivory text, ONE accent (antique gold). No glows.
- * Gradient text only on the couple's names (.foil). No dashes in any copy.
- * Shapes: imagery uses the pointed arch; buttons and chips are pills; containers and inputs are 16px.
+ * Design 1, Royal Palace Night: Lake Pichola after dark.
+ * Palette: night indigo ground, lime-plaster ivory text, ONE accent (marigold). No glows, no gold foil.
+ * Type: Rozha One (Latin and Devanagari display, upright), Mukta (text). No dashes in any copy.
+ * Shapes: imagery uses the cusped palace arch; buttons and chips are pills.
  */
 @theme inline {
-  --color-bg: #170a0d;
-  --color-bg-2: #221014;
-  --color-bg-3: #2f161b;
-  --color-ink: #f3e9d8;
-  --color-ink-2: #d8c7aa;
-  --color-ink-3: #ae987c;
-  --color-gold: #cda453;
-  --color-gold-2: #e7cb8e;
-  --color-gold-3: #8f6b2c;
-  --font-display: var(--font-cormorant), var(--font-tiro), Georgia, serif;
-  --font-caps: var(--font-cinzel), var(--font-tiro), Georgia, serif;
-  --font-local: var(--font-tiro), var(--font-cormorant), serif;
+  --color-bg: #10142a;
+  --color-bg-2: #171c36;
+  --color-bg-3: #20264a;
+  --color-ink: #f3eee4;
+  --color-ink-2: #cac7d8;
+  --color-ink-3: #9d9bb4;
+  --color-gold: #f2a33a;
+  --color-gold-2: #f7c077;
+  --color-gold-3: #c77a1c;
+  --font-display: var(--font-rozha), Georgia, serif;
+  --font-caps: var(--font-mukta), system-ui, sans-serif;
+  --font-local: var(--font-rozha), serif;
+  --font-body: var(--font-mukta), system-ui, sans-serif;
+  --font-body: var(--font-mukta), system-ui, sans-serif;
 }
 
 :root {
   color-scheme: dark;
-  --accent-rgb: 205 164 83;
-  --bg-rgb: 23 10 13;
-  --panel-rgb: 47 22 27;
-  --shadow-rgb: 10 4 6;
-  --on-accent: #1d0c10;
+  --accent-rgb: 242 163 58;
+  --bg-rgb: 16 20 42;
+  --panel-rgb: 32 38 74;
+  --shadow-rgb: 6 8 18;
+  --on-accent: #1a1206;
+  --display-style: normal;
+  --display-weight: 400;
+  --display-tracking: -0.015em;
+  --grain-opacity: 0.05;
+  --frame-mask: var(--arch-mask);
+  --display-style: normal;
+  --display-weight: 400;
+  --display-tracking: -0.015em;
+  --grain-opacity: 0.05;
+  --frame-mask: var(--arch-mask);
   --arch-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 L0 34 C0 17 20 9 36 5.5 C44 3.7 48 2 50 0 C52 2 56 3.7 64 5.5 C80 9 100 17 100 34 L100 100 Z'/%3E%3C/svg%3E");
   --gate-img: url("/photos/gate-rose.webp");
   --night-img: url("/photos/palace-night.webp");
@@ -41,14 +53,9 @@
   }
 }
 
-/* Metallic foil: used only on the couple's names. */
+/* The couple's names: solid marigold, the one hero colour moment. */
 .foil {
-  background-image: linear-gradient(105deg, #9c7633 0%, #d9b768 22%, #f3e2b0 36%, #cfa65a 50%, #a07a35 64%, #e6c886 82%, #b8913f 100%);
-  background-size: 200% 100%;
-  background-position: 10% 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-gold);
 }
 
 /* ---------- Gate (palace door photograph) ---------- */
@@ -74,7 +81,7 @@
 }
 /* Cusped top of the brass doors, traced from the photograph. */
 .gate-doorway {
-  background: #120709;
+  background: #0c0f20;
   clip-path: polygon(0% 11%, 5% 9.5%, 10% 7.2%, 15% 6%, 20% 4.4%, 26% 3.4%, 32% 2.2%, 39% 1.4%, 45% 0.5%, 50% 0%, 55% 0.5%, 61% 1.4%, 68% 2.2%, 74% 3.4%, 80% 4.4%, 85% 6%, 90% 7.2%, 95% 9.5%, 100% 11%, 100% 100%, 0% 100%);
 }
 .gate-night {
@@ -105,11 +112,11 @@
 }
 .gate-vignette {
   pointer-events: none;
-  background: radial-gradient(130% 95% at 50% 64%, transparent 50%, rgb(14 6 8 / 0.5) 100%);
+  background: radial-gradient(130% 95% at 50% 64%, transparent 50%, rgb(10 12 26 / 0.5) 100%);
 }
 .gate-scrim {
   pointer-events: none;
-  background: linear-gradient(to bottom, rgb(20 8 11 / 0.93) 0%, rgb(20 8 11 / 0.8) 24%, rgb(20 8 11 / 0.3) 42%, transparent 54%);
+  background: linear-gradient(to bottom, rgb(16 20 42 / 0.93) 0%, rgb(16 20 42 / 0.8) 24%, rgb(16 20 42 / 0.3) 42%, transparent 54%);
 }
 .cta-pill {
   display: inline-flex;
@@ -117,14 +124,14 @@
   gap: 0.65rem;
   padding: 0.75rem 1.35rem;
   border-radius: 9999px;
-  background: rgb(18 8 10 / 0.74);
-  border: 1px solid rgb(231 203 142 / 0.7);
+  background: rgb(14 17 36 / 0.74);
+  border: 1px solid rgb(247 192 119 / 0.7);
   color: var(--color-gold-2);
   font-family: var(--font-caps);
   font-size: 12px;
   letter-spacing: 0.16em;
   white-space: nowrap;
-  box-shadow: 0 10px 28px rgb(18 8 10 / 0.45);
+  box-shadow: 0 10px 28px rgb(14 17 36 / 0.45);
 }
 .cta-pill::before {
   content: "";
@@ -156,9 +163,9 @@
 .hero-shade {
   background: linear-gradient(
     to bottom,
-    rgb(23 10 13 / 0.84) 0%,
-    rgb(23 10 13 / 0.6) 28%,
-    rgb(23 10 13 / 0.64) 58%,
+    rgb(16 20 42 / 0.84) 0%,
+    rgb(16 20 42 / 0.6) 28%,
+    rgb(16 20 42 / 0.64) 58%,
     var(--color-bg) 100%
   );
 }
@@ -170,7 +177,7 @@
   filter: grayscale(0.2);
 }
 .phere-shade {
-  background: radial-gradient(80% 60% at 50% 45%, rgb(23 10 13 / 0.55), var(--color-bg) 92%);
+  background: radial-gradient(80% 60% at 50% 45%, rgb(16 20 42 / 0.55), var(--color-bg) 92%);
 }
 .phere-copy {
   position: relative;
