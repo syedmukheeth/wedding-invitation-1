@@ -121,10 +121,10 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
             </defs>
 
             <circle cx="200" cy="198" r="120" fill="url(#agni-warmth)" />
-            <circle cx="200" cy="200" r={ORBIT_R} fill="none" stroke="#f2a33a" strokeOpacity="0.45" strokeWidth="0.8" strokeDasharray="1.5 6" />
-            <circle cx="200" cy="200" r={ORBIT_R + 12} fill="none" stroke="#f2a33a" strokeOpacity="0.18" strokeWidth="0.6" />
+            <circle cx="200" cy="200" r={ORBIT_R} fill="none" stroke="#b5172b" strokeOpacity="0.45" strokeWidth="0.8" strokeDasharray="1.5 6" />
+            <circle cx="200" cy="200" r={ORBIT_R + 12} fill="none" stroke="#b5172b" strokeOpacity="0.18" strokeWidth="0.6" />
             {range(12).map((i) => (
-              <path key={i} transform={`rotate(${i * 30} 200 200)`} d="M200 126C210.5 141 210.5 152 200 162C189.5 152 189.5 141 200 126Z" fill="none" stroke="#f2a33a" strokeOpacity="0.34" strokeWidth="0.8" />
+              <path key={i} transform={`rotate(${i * 30} 200 200)`} d="M200 126C210.5 141 210.5 152 200 162C189.5 152 189.5 141 200 126Z" fill="none" stroke="#b5172b" strokeOpacity="0.34" strokeWidth="0.8" />
             ))}
 
             {vows.map((_, i) => {
@@ -133,15 +133,15 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
                 <g key={i} transform={`rotate(${deg.toFixed(3)} 200 200)`}>
                   <g transform={`translate(200 ${200 - DIYA_R}) rotate(${(-deg).toFixed(3)})`}>
                     <path className="diya-flame" d="M0-16C5-10 6-4 0 0.5C-6-4-5-10 0-16Z" fill="#f2b955" />
-                    <path d="M-11 2H11C10 8.5 6 12 0 12S-10 8.5-11 2Z" fill="none" stroke="#f2a33a" strokeWidth="1.1" />
+                    <path d="M-11 2H11C10 8.5 6 12 0 12S-10 8.5-11 2Z" fill="none" stroke="#b5172b" strokeWidth="1.1" />
                   </g>
                 </g>
               );
             })}
 
-            <rect x="166" y="166" width="68" height="68" fill="none" stroke="#f2a33a" strokeWidth="1" />
-            <rect x="175" y="175" width="50" height="50" fill="none" stroke="#f2a33a" strokeOpacity="0.7" strokeWidth="0.8" />
-            <rect x="184" y="184" width="32" height="32" fill="#10142a" stroke="#f2a33a" strokeOpacity="0.5" strokeWidth="0.8" />
+            <rect x="166" y="166" width="68" height="68" fill="none" stroke="#b5172b" strokeWidth="1" />
+            <rect x="175" y="175" width="50" height="50" fill="none" stroke="#b5172b" strokeOpacity="0.7" strokeWidth="0.8" />
+            <rect x="184" y="184" width="32" height="32" fill="#fdfcfa" stroke="#b5172b" strokeOpacity="0.5" strokeWidth="0.8" />
 
             <g className="agni-core">
               <path className="flame flame-a" d="M200 140C217 159 225 175 219.5 191C216 202 208.5 207 200 207S184 202 180.5 191C175 175 183 159 200 140Z" fill="#d9752a" />
@@ -151,7 +151,7 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
 
             {range(16).map((i) => (
               <g key={i} transform={`rotate(${i * 22.5} 200 200)`}>
-                <circle className="spark" cx="200" cy="132" r="0" fill="#f6d58e" />
+                <circle className="spark" cx="200" cy="132" r="0" fill="#e8912a" />
               </g>
             ))}
 
@@ -161,7 +161,7 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
                 cy="200"
                 r={ORBIT_R}
                 fill="none"
-                stroke="#f7c077"
+                stroke="#e08a1e"
                 strokeOpacity="0.8"
                 strokeWidth="1.6"
                 strokeLinecap="round"
@@ -170,9 +170,9 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
                 transform="rotate(-90 200 200)"
               />
               <g transform={`translate(200 ${200 - ORBIT_R})`}>
-                <path d="M-6 0C-2.5 5.5 2.5 5.5 6 0" stroke="#f7c077" strokeWidth="1.2" fill="none" />
-                <circle cx="-6" cy="0" r="5" fill="#f7c077" />
-                <circle cx="6" cy="0" r="5" fill="#b3262e" stroke="#f7c077" strokeWidth="0.8" />
+                <path d="M-6 0C-2.5 5.5 2.5 5.5 6 0" stroke="#e08a1e" strokeWidth="1.2" fill="none" />
+                <circle cx="-6" cy="0" r="5" fill="#e08a1e" />
+                <circle cx="6" cy="0" r="5" fill="#b3262e" stroke="#e08a1e" strokeWidth="0.8" />
               </g>
             </g>
           </svg>
