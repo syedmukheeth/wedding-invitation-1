@@ -35,7 +35,7 @@ export function RevealFrame({ w, onOpen }: { w: ResolvedWedding; onOpen: () => v
             <span className="env-to">{pick(S.to)}</span>
             <span className="env-name">{name}</span>
           </div>
-          <div className="env-flap">
+          <div className="env-lid">
             <span className="tilak" />
           </div>
           <div className="mauli" />

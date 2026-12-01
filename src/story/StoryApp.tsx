@@ -72,7 +72,7 @@ function Story({ w }: { w: ResolvedWedding }) {
       { id: "invocation", label: S.f.invocation, ms: 6500, bg: PICS.invocation, node: <InvocationFrame w={w} /> },
       { id: "families", label: S.f.families, ms: 11000, node: <FamiliesFrame w={w} /> },
       { id: "role", label: S.f.role, ms: 7000, node: <RoleFrame w={w} /> },
-      ...events.map((e) => ({ id: e.id, label: e.name, ms: 9000, bg: e.image, node: <EventFrame w={w} e={e} /> })),
+      ...events.map((e) => ({ id: e.id, label: e.name, ms: 9000, bg: e.image ?? PICS.events[e.id], node: <EventFrame w={w} e={e} /> })),
       ...(w.rsvp.enabled ? [{ id: "seat", label: S.f.seat, ms: null, node: <SeatFrame w={w} events={events} /> }] : []),
       { id: "card", label: S.f.card, ms: null, node: <CardFrame w={w} /> },
       { id: "blessing", label: S.f.blessing, ms: null, bg: PICS.blessing, node: <BlessingFrame w={w} /> },

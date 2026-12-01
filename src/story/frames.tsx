@@ -159,7 +159,7 @@ export function RoleFrame({ w }: { w: ResolvedWedding }) {
       <p className="cue caps" style={cue(0)}>
         {pick(S.roleTitle)}
       </p>
-      <div className="seal cue" style={cue(1)} aria-hidden>
+      <div className="role-seal cue" style={cue(1)} aria-hidden>
         <span>
           {pick(w.couple.a.short).slice(0, 1)}
           <em>&</em>
@@ -293,12 +293,12 @@ export function SeatFrame({ w, events }: { w: ResolvedWedding; events: ResolvedE
       ) : (
         <form className="cue reply" style={cue(1)} onSubmit={submit} data-interactive>
           {g.name ? null : (
-            <label className="field">
+            <label className="reply-field">
               <span>{t("yourName")}</span>
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" required />
             </label>
           )}
-          <div className="choice" role="radiogroup" aria-label={t("rsvpTitle")}>
+          <div className="yesno" role="radiogroup" aria-label={t("rsvpTitle")}>
             <button type="button" role="radio" aria-checked={attending === true} onClick={() => setAttending(true)}>
               {t("accept")}
             </button>
@@ -310,7 +310,7 @@ export function SeatFrame({ w, events }: { w: ResolvedWedding; events: ResolvedE
             <>
               <div className="count">
                 <span>{t("guests")}</span>
-                <span className="stepper">
+                <span className="seat-stepper">
                   <button type="button" onClick={() => setCount((c) => Math.max(1, c - 1))} aria-label={t("fewer")}>
                     −
                   </button>

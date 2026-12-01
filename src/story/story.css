@@ -526,8 +526,8 @@
   top: 30%;
 }
 
-/* The wax seal behind a role title. */
-.seal {
+/* The wax.role-seal behind a role title. */
+.role-seal {
   display: grid;
   place-items: center;
   width: 118px;
@@ -545,7 +545,7 @@
   animation-name: stamp !important;
   animation-duration: 0.7s !important;
 }
-.seal em {
+.role-seal em {
   font-size: 0.6em;
   color: inherit;
 }
@@ -566,12 +566,11 @@
   font-weight: 600;
   line-height: 0.95;
 }
-.invite[data-lang="hi"] .ev-name,
-.invite[data-lang="hi"] .year {
+.invite:is([data-lang="hi"], [data-lang="te"], [data-lang="ur"]) :is(.ev-name, .year, .role, .story-line, .title, .closing, .credit-name, .names-s) {
   font-family: var(--s-local);
   font-weight: 400;
 }
-.invite[data-lang="hi"] .ev-name {
+.invite:is([data-lang="hi"], [data-lang="te"], [data-lang="ur"]) .ev-name {
   font-size: clamp(42px, 12vw, 62px);
   line-height: 1.25;
 }
@@ -652,13 +651,13 @@
   width: 100%;
   text-align: start;
 }
-.field {
+.reply-field {
   display: grid;
   gap: 6px;
   font-size: 0.86em;
   color: var(--s-ink-2);
 }
-.field input,
+.reply-field input,
 .blessing textarea {
   width: 100%;
   min-height: 48px;
@@ -670,12 +669,12 @@
   font: inherit;
   font-size: 17px;
 }
-.choice {
+.yesno {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-.choice button,
+.yesno button,
 .which label {
   display: flex;
   align-items: center;
@@ -689,7 +688,7 @@
   line-height: 1.3;
   text-align: center;
 }
-.choice button[aria-checked="true"],
+.yesno button[aria-checked="true"],
 .which label.on {
   border-color: var(--s-accent);
   background: color-mix(in srgb, var(--s-accent) 20%, transparent);
@@ -701,12 +700,12 @@
   gap: 12px;
   font-size: 0.92em;
 }
-.stepper {
+.seat-stepper {
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
-.stepper button {
+.seat-stepper button {
   width: 44px;
   height: 44px;
   border: 1px solid rgb(255 255 255 / 0.25);
@@ -714,7 +713,7 @@
   color: var(--s-ink);
   font-size: 20px;
 }
-.stepper output {
+.seat-stepper output {
   min-width: 2ch;
   font-size: 1.3em;
   text-align: center;
@@ -829,4 +828,18 @@
 .phone[data-tone="paper"] .next-cta {
   background: rgb(255 255 255 / 0.5);
   color: var(--s-paper-ink);
+}
+
+/* Photo frames always carry light type over the scrim, whatever the design's ground. */
+.tone-photo {
+  --s-ink: var(--s-photo-ink, #fff);
+  --s-ink-2: var(--s-photo-ink-2, rgb(255 255 255 / 0.82));
+  color: var(--s-ink);
+}
+/* Urdu: Nastaliq needs taller lines. */
+.invite[data-lang="ur"] {
+  line-height: 1.9;
+}
+.invite[data-lang="ur"] :is(.hand, .story-line, .title, .role, .personal) {
+  line-height: 1.9;
 }

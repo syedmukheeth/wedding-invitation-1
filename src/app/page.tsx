@@ -60,7 +60,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   const call = sanitizeGuest(params.rel) ?? guest;
   const names = `${w.couple.a.short.en} and ${w.couple.b.short.en}`;
   const title = call ? `${call}, this one is for you: ${names}` : `${names}: you are invited`;
-  const description = `${formatDate(w.weddingDate, "en", { weekday: true })}, ${w.city.en}. Pull the thread to open your invitation.`;
+  const description = `${formatDate(w.weddingDate, "en", { weekday: true })}, ${w.city.en}. Open your invitation.`;
   const image = guest ? `/api/og?to=${encodeURIComponent(guest)}` : "/api/og";
   return {
     title,

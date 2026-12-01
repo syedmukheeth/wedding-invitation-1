@@ -125,6 +125,8 @@ export const PICS = {
   story: [photo("kathputli.jpg", "50% 30%"), photo("sheesh-mahal.jpg", "50% 100%"), photo("palace-night.webp", "50% 42%"), photo("gate-rose.webp", "50% 40%")],
   invocation: photo("gate-rose.webp", "50% 40%"),
   blessing: photo("diyas.jpg", "55% 50%", 937),
+  /** Fallbacks for functions without their own photo. */
+  events: {} as Record<string, ImageAsset>,
   end: photo("palace-night.webp", "50% 42%"),
 };
 

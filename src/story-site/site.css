@@ -95,7 +95,7 @@
   color: #fbeed2;
   text-wrap: balance;
 }
-.env-flap {
+.env-lid {
   position: absolute;
   inset: 0 0 auto;
   z-index: 3;
@@ -107,7 +107,7 @@
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.3));
 }
-.reveal[data-past] .env-flap {
+.reveal[data-past] .env-lid {
   z-index: 0;
 }
 /* Haldi ring and kumkum dot, pressed on the flap's point. */
