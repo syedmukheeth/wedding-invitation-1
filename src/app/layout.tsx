@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Tiro_Devanagari_Hindi } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Kalam, Tiro_Devanagari_Hindi } from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -15,6 +15,14 @@ const tiro = Tiro_Devanagari_Hindi({
   subsets: ["devanagari"],
   weight: "400",
   variable: "--font-tiro",
+  display: "swap",
+});
+
+// The family's hand: the guest's name, the elder's words, the memory line.
+const kalam = Kalam({
+  subsets: ["latin", "devanagari"],
+  weight: "400",
+  variable: "--font-kalam",
   display: "swap",
 });
 
@@ -37,11 +45,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${cinzel.variable} ${tiro.variable} scroll-locked`}>
+    <html lang="en" className={`${cormorant.variable} ${cinzel.variable} ${tiro.variable} ${kalam.variable} scroll-locked`}>
       <body>
         {children}
         <noscript>
-          <style>{".title-screen{display:none!important}.cue{opacity:1!important;transform:none!important}"}</style>
+          <style>{".cue,.write{animation:none!important}"}</style>
         </noscript>
       </body>
     </html>
