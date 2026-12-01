@@ -45,6 +45,7 @@ export const wedding: WeddingConfig = {
     height: 1067,
     focus: "50% 42%",
   },
+  preludeClip: { src: "/clips/diyas.mp4", poster: "/clips/diyas.webp", focus: "50% 50%" },
   city: { en: "Udaipur, Rajasthan", hi: "उदयपुर, राजस्थान" },
 
   invitation: {
@@ -80,12 +81,7 @@ export const wedding: WeddingConfig = {
   },
 
   portraits: [],
-  milestones: [
-    { year: "2019", text: { en: "Met at a friend’s sangeet in Jaipur.", hi: "जयपुर में एक दोस्त के संगीत में मुलाक़ात।" } },
-    { year: "2021", text: { en: "Mumbai and Bengaluru, and a lot of weekend flights.", hi: "मुंबई और बेंगलुरु, और ढेरों वीकेंड फ़्लाइट्स।" } },
-    { year: "2025", text: { en: "He proposed at Ambrai Ghat while both families watched from the terrace.", hi: "अंबराई घाट पर प्रस्ताव, छत से दोनों परिवार देख रहे थे।" } },
-    { year: "{wedding}", text: { en: "We get married in Udaipur, and we want you there.", hi: "उदयपुर में हमारा विवाह, और आपकी उपस्थिति के बिना यह अधूरा है।" } },
-  ],
+  milestones: [],
 
   vows: [
     { title: { en: "Nourishment", hi: "पहला फेरा, अन्न" }, text: { en: "We will nourish each other and our home.", hi: "हम एक-दूसरे और अपने घर का पोषण करेंगे।" } },
@@ -110,6 +106,14 @@ export const wedding: WeddingConfig = {
       swatch: "#E3B23C",
       icon: "haldi",
       image: P("marigold-garlands.jpg", "Marigold and jasmine garlands", "गेंदे और मोगरे की लड़ियाँ", "50% 45%"),
+      what: {
+        en: "The morning before the wedding, family smear turmeric paste on the bride and groom for blessing, health and the famous haldi glow. Expect songs, marigolds and a lot of laughter.",
+        hi: "विवाह से पहले की सुबह, परिवारजन वर और वधू को हल्दी लगाते हैं, आशीर्वाद, सेहत और निखार के लिए। गीत, गेंदे के फूल और ढेर सारी हँसी।",
+      },
+      yourPart: {
+        en: "Wear yellow you don’t mind staining. You will be invited to put haldi on the groom too.",
+        hi: "ऐसे पीले कपड़े पहनें जिन पर दाग़ लगने से आपको फ़र्क़ न पड़े। आप भी दूल्हे को हल्दी लगाएँगे।",
+      },
     },
     {
       id: "mehendi",
@@ -122,6 +126,14 @@ export const wedding: WeddingConfig = {
       swatch: "#5F7F4A",
       icon: "mehendi",
       image: P("henna.jpg", "Mehendi being drawn on a hand with a henna cone", "हाथों पर रची जाती मेहंदी", "50% 62%"),
+      what: {
+        en: "Henna is drawn on the bride’s hands and feet while the family sings. Tradition says the darker the colour, the deeper the love, and the groom’s initials hide somewhere in the design.",
+        hi: "परिवार के गीतों के बीच दुल्हन के हाथों और पैरों पर मेहंदी रची जाती है। कहते हैं जितना गहरा रंग, उतना गहरा प्यार, और डिज़ाइन में कहीं दूल्हे का नाम छिपा होता है।",
+      },
+      yourPart: {
+        en: "Mehendi artists are here for every guest. Come early if you want yours done, and help the groom find his initials.",
+        hi: "हर मेहमान के लिए मेहंदी कलाकार मौजूद हैं। अपनी मेहंदी लगवानी हो तो जल्दी आएँ, और दूल्हे को अपना नाम ढूँढने में मदद करें।",
+      },
     },
     {
       id: "sangeet",
@@ -134,6 +146,15 @@ export const wedding: WeddingConfig = {
       swatch: "#8E3B5E",
       icon: "sangeet",
       image: P("kathputli.jpg", "Rajasthani kathputli puppets", "राजस्थानी कठपुतलियाँ", "50% 30%"),
+      what: {
+        en: "The two families meet on the dance floor. Cousins, parents and grandparents perform songs they have rehearsed for weeks, and the night ends with everyone dancing together.",
+        hi: "दोनों परिवार नृत्य मंच पर मिलते हैं। भाई बहन, माता पिता और दादा दादी हफ़्तों से तैयार किए गीतों पर प्रस्तुति देते हैं, और रात सबके साथ नाचने पर ख़त्म होती है।",
+      },
+      yourPart: {
+        en: "Bring your dancing shoes. If you would like to perform, message the family a week before.",
+        hi: "नाचने के लिए तैयार होकर आएँ। प्रस्तुति देनी हो तो एक हफ़्ता पहले परिवार को संदेश भेजें।",
+      },
+      clip: { src: "/clips/sparklers.mp4", poster: "/clips/sparklers.webp", focus: "50% 50%" },
     },
     {
       id: "vivah",
@@ -148,6 +169,24 @@ export const wedding: WeddingConfig = {
       icon: "wedding",
       note: { en: "Baraat welcome at 7:30 PM, dinner through the evening.", hi: "बारात स्वागत शाम 7:30 बजे, भोजन पूरी शाम।" },
       image: P("havan.jpg", "The sacred fire, lit for the pheras", "फेरों के लिए प्रज्वलित पवित्र अग्नि", "45% 50%"),
+      what: {
+        en: "The groom arrives with his baraat, the couple exchange garlands, and under the mandap they walk seven rounds of the sacred fire. With the seventh round they are married.",
+        hi: "दूल्हा बारात के साथ आता है, वरमाला होती है, और मंडप में अग्नि के सात फेरे लिए जाते हैं। सातवें फेरे के साथ विवाह संपन्न होता है।",
+      },
+      yourPart: {
+        en: "Dance in the baraat, then find a seat near the mandap before the pheras. Rose petals are handed out for the end.",
+        hi: "बारात में नाचें, फिर फेरों से पहले मंडप के पास बैठ जाएँ। अंत में बरसाने के लिए गुलाब की पंखुड़ियाँ दी जाएँगी।",
+      },
+      clip: { src: "/clips/fire.mp4", poster: "/clips/fire.webp", focus: "50% 50%" },
+      signature: true,
+      steps: [
+        { name: { en: "Baraat", hi: "बारात" }, time: "19:30", what: { en: "The groom rides in on a horse with the band and his family dancing ahead.", hi: "दूल्हा घोड़ी पर, आगे बैंड और नाचते परिजन।" } },
+        { name: { en: "Varmala", hi: "वरमाला" }, time: "20:30", what: { en: "Bride and groom exchange flower garlands.", hi: "वर और वधू एक दूसरे को फूलों की माला पहनाते हैं।" } },
+        { name: { en: "Kanyadaan", hi: "कन्यादान" }, time: "21:15", what: { en: "The bride’s parents place her hand in the groom’s.", hi: "वधू के माता पिता उसका हाथ वर के हाथ में देते हैं।" } },
+        { name: { en: "Saat Phere", hi: "सात फेरे" }, time: "21:41", what: { en: "Seven rounds of the fire, one promise with each.", hi: "अग्नि के सात फेरे, हर फेरे के साथ एक वचन।" } },
+        { name: { en: "Sindoor and Mangalsutra", hi: "सिंदूर और मंगलसूत्र" }, what: { en: "The groom fills the parting of her hair with sindoor and ties the mangalsutra.", hi: "वर वधू की माँग में सिंदूर भरता है और मंगलसूत्र पहनाता है।" } },
+        { name: { en: "Vidaai", hi: "विदाई" }, what: { en: "Near dawn the bride says goodbye to her family, throwing rice back over her shoulder.", hi: "भोर के पास वधू अपने परिवार से विदा लेती है, पीछे की ओर चावल फेंकते हुए।" } },
+      ],
     },
     {
       id: "reception",
@@ -160,6 +199,15 @@ export const wedding: WeddingConfig = {
       swatch: "#CDA453",
       icon: "reception",
       image: P("sheesh-mahal.jpg", "Mirror-work ceiling and cusped arches of a palace hall", "शीशे की नक्काशी वाली छत और मेहराबें", "50% 100%"),
+      what: {
+        en: "The first evening of the couple as husband and wife: dinner, music and blessings in the mirrored hall of Sheesh Mahal.",
+        hi: "पति पत्नी के रूप में दंपति की पहली शाम: शीश महल में भोजन, संगीत और आशीर्वाद।",
+      },
+      yourPart: {
+        en: "Come say hello to the newlyweds on stage, and stay for the fireworks over the lake at 10 PM.",
+        hi: "मंच पर नवदंपति से मिलें, और रात 10 बजे झील पर आतिशबाज़ी देखने ज़रूर रुकें।",
+      },
+      clip: { src: "/clips/fireworks.mp4", poster: "/clips/fireworks.webp", focus: "50% 50%" },
     },
   ],
 

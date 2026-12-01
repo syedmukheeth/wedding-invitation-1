@@ -46,7 +46,7 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
           scrollTrigger: {
             trigger: q(".phere-pin")[0],
             start: "top top",
-            end: () => `+=${Math.round(window.innerHeight * 6.4)}`,
+            end: () => `+=${Math.round(window.innerHeight * 4.6)}`,
             pin: true,
             scrub: 0.7,
             anticipatePin: 1,

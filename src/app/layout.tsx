@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Kalam, Tiro_Devanagari_Hindi } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Hanken_Grotesk, Newsreader, Tiro_Devanagari_Hindi } from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -18,13 +18,9 @@ const tiro = Tiro_Devanagari_Hindi({
   display: "swap",
 });
 
-// The family's hand: the guest's name, the elder's words, the memory line.
-const kalam = Kalam({
-  subsets: ["latin", "devanagari"],
-  weight: "400",
-  variable: "--font-kalam",
-  display: "swap",
-});
+// The studio band (same on every design and the showcase).
+const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -45,12 +41,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${cinzel.variable} ${tiro.variable} ${kalam.variable} scroll-locked`}>
+    <html lang="en" className={`${cormorant.variable} ${cinzel.variable} ${tiro.variable} ${newsreader.variable} ${hanken.variable} scroll-locked`}>
       <body>
         {children}
-        <noscript>
-          <style>{".cue,.write{animation:none!important}"}</style>
-        </noscript>
       </body>
     </html>
   );

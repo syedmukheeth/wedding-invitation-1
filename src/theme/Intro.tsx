@@ -56,6 +56,8 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
   preload("/photos/gate-rose.avif", { as: "image", type: "image/avif", fetchPriority: "high" });
   preload("/photos/palace-night.avif", { as: "image", type: "image/avif" });
 
+  // contextSafe only wraps the handler; the refs are read when the gate is tapped, not during render.
+  // eslint-disable-next-line react-hooks/refs
   const open = contextSafe(() => {
     const el = root.current;
     if (!el || opening.current) return;
