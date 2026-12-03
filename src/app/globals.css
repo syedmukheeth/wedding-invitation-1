@@ -119,7 +119,8 @@
 }
 .gate-scrim {
   pointer-events: none;
-  background: linear-gradient(to bottom, rgb(var(--bg-rgb) / 0.95) 0%, rgb(var(--bg-rgb) / 0.84) 24%, rgb(var(--bg-rgb) / 0.35) 42%, transparent 54%);
+  /* Dense to just below the date line (fixed px on short phones, where the text reaches the petals), then clear before the door. */
+  background: linear-gradient(to bottom, rgb(var(--bg-rgb) / 0.95) 0%, rgb(var(--bg-rgb) / 0.86) max(24%, 240px), rgb(var(--bg-rgb) / 0.6) max(36%, 300px), transparent max(52%, 360px));
 }
 .cta-pill {
   display: inline-flex;

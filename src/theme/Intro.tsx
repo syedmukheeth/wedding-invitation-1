@@ -136,7 +136,7 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
           <span className="foil mt-2 block pb-1 display text-[clamp(48px,13vw,76px)] leading-[1.05]">
             {names}
           </span>
-          <span className="mt-2 block text-[15px] text-ink-2">
+          <span className="mt-2 block text-[15px] text-ink">
             {formatDate(w.weddingDate, lang)}{t("comma")}{pick(w.city)}
           </span>
         </span>
