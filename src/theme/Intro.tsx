@@ -82,8 +82,9 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
     tl.to(".gate-ui", { autoAlpha: 0, y: -12, duration: 0.45, ease: "power2.in" }, 0)
       .to(".gate-cta", { autoAlpha: 0, duration: 0.3 }, 0)
       .to(".gate-scrim", { autoAlpha: 0, duration: 0.9 }, 0.1)
-      .to(".leaf-l", { rotationY: 104, filter: "brightness(0.42)", duration: 2.2, ease: "power3.inOut" }, 0.35)
-      .to(".leaf-r", { rotationY: -104, filter: "brightness(0.42)", duration: 2.2, ease: "power3.inOut" }, 0.35)
+      .to(".leaf-l", { rotationY: 104, duration: 2.2, ease: "power3.inOut" }, 0.35)
+      .to(".leaf-r", { rotationY: -104, duration: 2.2, ease: "power3.inOut" }, 0.35)
+      .to(".leaf-dim", { autoAlpha: 0.58, duration: 2.2, ease: "power3.inOut" }, 0.35)
       .fromTo(".gate-night", { scale: 1.14 }, { scale: 1, duration: 3, ease: "power2.out" }, 0.35)
       .fromTo(".gate-light", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.4, ease: "power2.out" }, 0.5)
       .call(() => onBurst(cx, cy), [], 0.8)
@@ -110,8 +111,12 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
             <div className="gate-light absolute inset-0" />
           </div>
           <div className="gate-leaves absolute inset-0">
-            <div className="leaf leaf-l gate-photo-src" style={LEAF_L} />
-            <div className="leaf leaf-r gate-photo-src" style={LEAF_R} />
+            <div className="leaf leaf-l gate-photo-src" style={LEAF_L}>
+              <span className="leaf-dim absolute inset-0" />
+            </div>
+            <div className="leaf leaf-r gate-photo-src" style={LEAF_R}>
+              <span className="leaf-dim absolute inset-0" />
+            </div>
           </div>
         </div>
         <div className="gate-vignette absolute inset-0" />
@@ -132,7 +137,7 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
             {names}
           </span>
           <span className="mt-2 block text-[15px] text-ink-2">
-            {formatDate(w.weddingDate, lang)}, {pick(w.city)}
+            {formatDate(w.weddingDate, lang)}{t("comma")}{pick(w.city)}
           </span>
         </span>
         <span className="gate-cta absolute left-1/2 top-[74%] -translate-x-1/2">
